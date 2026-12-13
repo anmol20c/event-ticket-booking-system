@@ -129,7 +129,7 @@ Screenshots of the running application are not included yet. Before final submis
 
 ## AI usage and required evidence
 
-A Claude conversation discussing the project's feasibility, security, booking reliability, testing and deployment improvements is available in [prompts/CLAUDE_REVIEW.md](prompts/CLAUDE_REVIEW.md).
+A Claude conversation discussing the project's feasibility, security, booking reliability, testing and deployment improvements is available in [prompts/CLAUDE_CONVERSATION.md](prompts/CLAUDE_CONVERSATION.md).
 
 The linked conversation is a project review and should be understood according to its actual contents. Disclose the AI tools and sessions used during development accurately, and do not present this review as a transcript of any earlier development session.
 ## Further improvements
