@@ -3,7 +3,7 @@ import { useAuth } from "../lib/auth";
 import Logo from "./Logo";
 
 const link = ({ isActive }) =>
-  \`rounded-lg px-3 py-1.5 text-sm font-bold transition \${isActive ? "bg-white/15 text-white" : "text-white/70 hover:text-white"}\`;
+  `rounded-lg px-3 py-1.5 text-sm font-bold transition ${isActive ? "bg-white/15 text-white" : "text-white/70 hover:text-white"}`;
 
 export default function Navbar() {
   const { user, isAdmin, logout } = useAuth();
