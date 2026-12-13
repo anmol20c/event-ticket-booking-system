@@ -40,7 +40,7 @@ export default function EventsPage() {
   const onBooked = useCallback((b) => {
     setBooking(null);
     setReload((n) => n + 1);
-    toast(\`Booked \${plural(b.tickets, "ticket")} for \${b.event.name}.\`);
+    toast(`Booked ${plural(b.tickets, "ticket")} for ${b.event.name}.`);
   }, [toast]);
 
   return (
