@@ -129,9 +129,9 @@ Screenshots of the running application are not included yet. Before final submis
 
 ## AI usage and required evidence
 
-The AI-use disclosure and evidence must describe the tools and sessions actually used by the author. Do not claim that every commit has an AI co-author trailer: the supplied bundle's commits do not contain those trailers.
+A Claude shared conversation link documenting a **post-development review** is available in [prompts/CLAUDE_POST_DEVELOPMENT_REVIEW.md](prompts/CLAUDE_POST_DEVELOPMENT_REVIEW.md). It discusses feasibility, security, booking reliability, testing and deployment improvements.
 
-The unedited AI conversation export is not included in the supplied project archive. The file currently in `prompts/` is only an instruction placeholder, not an export. Replace it with the required original, unedited export(s) for every AI session used in this assessment, and update this section with the exact tools used. Do not substitute a summary or a model-written reflection for the original evidence.
+This link is a snapshot of that review conversation; it is **not** represented as the original conversation used to build the application. Disclose the tools and sessions actually used during development. If the assessment requires the original AI-assisted development conversation(s), provide those separately; do not substitute this later review for them.
 
 ## Further improvements
 
