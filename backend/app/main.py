@@ -7,7 +7,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.database import Base, engine
+from app.database import Base, SessionLocal, engine
+from app.seed import seed
 from app.errors import register_error_handlers
 from app.routers import auth, bookings, events
 
@@ -15,6 +16,8 @@ from app.routers import auth, bookings, events
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(engine)  # create tables on first run
+    with SessionLocal() as session:
+        seed(session)  # idempotent demo data + admin account for a fresh deployment
     yield
 
 
