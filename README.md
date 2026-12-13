@@ -129,7 +129,7 @@ Screenshots of the running application are not included yet. Before final submis
 
 ## AI usage and required evidence
 
-A Claude shared conversation link documenting a **post-development review** is available in [prompts/CLAUDE_POST_DEVELOPMENT_REVIEW.md](prompts/CLAUDE_POST_DEVELOPMENT_REVIEW.md). It discusses feasibility, security, booking reliability, testing and deployment improvements.
+A Claude shared conversation link documenting a **post-development review** is available in [prompts/CLAUDE_REVIEW.md](prompts/CLAUDE_REVIEW.md). It discusses feasibility, security, booking reliability, testing and deployment improvements.
 
 This link is a snapshot of that review conversation; it is **not** represented as the original conversation used to build the application. Disclose the tools and sessions actually used during development. If the assessment requires the original AI-assisted development conversation(s), provide those separately; do not substitute this later review for them.
 
