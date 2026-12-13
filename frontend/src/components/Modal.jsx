@@ -20,7 +20,7 @@ export default function Modal({ title, onClose, children, wide = false }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/60 p-0 sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={ref} role="dialog" aria-modal="true" aria-label={title}
-        className={\`pop max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-paper p-6 shadow-2xl sm:rounded-3xl \${wide ? "sm:max-w-lg" : "sm:max-w-md"}\`}>
+        className={`pop max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-paper p-6 shadow-2xl sm:rounded-3xl ${wide ? "sm:max-w-lg" : "sm:max-w-md"}`}>
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 className="text-2xl font-extrabold">{title}</h2>
           <button data-close aria-label="Close" onClick={onClose} className="rounded-lg p-1 text-ink-500 hover:bg-paper-200">
