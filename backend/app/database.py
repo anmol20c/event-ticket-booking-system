@@ -16,7 +16,7 @@ class Base(DeclarativeBase):
 
 def make_engine(url: str) -> Engine:
     """Create an engine; SQLite gets foreign-key enforcement switched on."""
-    is_sqlite = url.startswith("sqlite")
+    # Render may provide postgres://; SQLAlchemy uses the postgresql+psycopg dialect.\n    if url.startswith("postgres://"):\n        url = url.replace("postgres://", "postgresql+psycopg://", 1)\n    elif url.startswith("postgresql://"):\n        url = url.replace("postgresql://", "postgresql+psycopg://", 1)\n    is_sqlite = url.startswith("sqlite")
     engine = create_engine(url, connect_args={"check_same_thread": False} if is_sqlite else {})
     if is_sqlite:
 
