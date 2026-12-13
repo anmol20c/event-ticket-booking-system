@@ -29,7 +29,7 @@ async function request(path, { method = "GET", body, params, signal } = {}) {
     res = await fetch(url, {
       method,
       signal,
-      headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(token ? { Authorization: \`Bearer \${token}\` } : {}) },
+      headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch (err) {
@@ -53,13 +53,13 @@ export const api = {
     list: (signal) => request("/events", { signal }),
     search: (params, signal) => request("/events/search", { params, signal }),
     create: (body) => request("/events", { method: "POST", body }),
-    update: (id, body) => request(\`/events/\${id}\`, { method: "PUT", body }),
-    remove: (id) => request(\`/events/\${id}\`, { method: "DELETE" }),
-    addSeats: (id, seats) => request(\`/events/\${id}/add-seats\`, { method: "POST", body: { seats } }),
-    book: (id, tickets) => request(\`/events/\${id}/book\`, { method: "POST", body: { tickets } }),
+    update: (id, body) => request(`/events/${id}`, { method: "PUT", body }),
+    remove: (id) => request(`/events/${id}`, { method: "DELETE" }),
+    addSeats: (id, seats) => request(`/events/${id}/add-seats`, { method: "POST", body: { seats } }),
+    book: (id, tickets) => request(`/events/${id}/book`, { method: "POST", body: { tickets } }),
   },
   bookings: {
     mine: () => request("/bookings/me"),
-    cancel: (id) => request(\`/bookings/\${id}/cancel\`, { method: "POST" }),
+    cancel: (id) => request(`/bookings/${id}/cancel`, { method: "POST" }),
   },
 };
