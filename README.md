@@ -1,134 +1,134 @@
 # Stubby: Event Ticket Booking System
 
-A full-stack event ticketing app built for the Incubyte TDD kata. Browse upcoming events, search and
-filter, book tickets, cancel bookings, and (as an admin) manage events and seats.
+A full-stack event ticketing application built for the Incubyte TDD kata. Users can browse and filter events, book tickets, view and cancel their bookings, while administrators can manage events and seat availability.
 
-- **Backend:** Python 3.12, FastAPI, SQLAlchemy 2, SQLite (file-based, swap to PostgreSQL via `DATABASE_URL`), JWT auth
+## Technology stack
+
+- **Backend:** Python, FastAPI, SQLAlchemy 2, SQLite, JWT authentication
 - **Frontend:** React 18, Vite, Tailwind CSS 3, React Router
-- **Tests:** pytest + pytest-cov (72 tests, 96% coverage) and Vitest + Testing Library (15 tests)
-
-## Contents
-1. [Features](#features) · 2. [Business rules](#business-rules) · 3. [API](#api) · 4. [Run locally](#run-locally)
-5. [Tests and TDD](#tests-and-tdd) · 6. [Design decisions](#design-decisions) · 7. [Screenshots](#screenshots)
-8. [Deploying](#deploying) · 9. [My AI Usage](#my-ai-usage)
+- **Backend tests:** pytest + pytest-cov
+- **Frontend tests:** Vitest + Testing Library
 
 ## Features
-- Register and log in; JWT bearer tokens protect every event and booking endpoint.
-- Event dashboard shown as tickets, with debounced free-text search, category chips, price and date-range filters.
-- **Book** opens a stepper to choose the ticket count with a live total. The button is disabled when an event is sold out or has started.
-- **My bookings** lists your bookings (upcoming vs. past/cancelled) with a **Cancel** button where cancelling is still allowed.
-- **Admin:** create, edit and delete events, and add seats, from the *Manage events* page.
-- Responsive layout, keyboard-accessible dialogs, visible focus, reduced-motion support.
+
+- User registration and login with JWT-protected routes.
+- Event browsing with debounced search, category, price and date filters.
+- Ticket booking with a live total and availability checks.
+- Personal booking history and cancellation where permitted.
+- Admin event creation, editing, deletion and seat management.
+- Responsive interface with keyboard-accessible dialogs and visible focus states.
 
 ## Business rules
-All enforced in the backend service layer and covered by tests.
+
+The backend service layer enforces the following rules:
 
 | Rule | Behaviour |
 |---|---|
-| Unique event code | Duplicate code on create **or** update → `409` with the code in the message. Codes are upper-cased, so `abc-1` and `ABC-1` collide. |
-| Ticket count | Must be a whole number ≥ 1 (`0`, `-1`, `1.5`, `"2"`, `true`, `null` → `422`) and ≤ seats available (`409` with how many are left). Seats never change on a rejected request. |
-| No past events | Booking an event that has started → `409`. |
-| Booking record | Stores user, event, tickets, **unit price at booking time**, total, booking timestamp and status (`confirmed`/`cancelled`). |
-| Cancellation | Only the booker (`403` for anyone else, admins included), only before the event starts, never twice (`409`). Seats are returned exactly once. |
-| No overselling | Seats are claimed with a guarded `UPDATE ... WHERE seats_available >= n`, so concurrent requests cannot oversell. |
+| Unique event code | Codes are normalized to uppercase; duplicate codes return HTTP 409. |
+| Ticket count | Must be a whole number of at least one and cannot exceed available seats. |
+| Past events | Booking is rejected once an event has started. |
+| Booking record | Stores user, event, ticket count, unit price at booking time, total, timestamp and status. |
+| Cancellation | Only the booking owner can cancel, only before the event starts, and only once. |
+| Seat availability | A guarded database update prevents concurrent bookings from overselling seats. |
 
-## API
-Interactive docs: <http://localhost:8000/docs>. Errors are `{"detail": "human readable message"}`.
+## API overview
 
-| Method & path | Auth | Description |
+Interactive API documentation is available at `http://localhost:8000/docs` when the backend is running.
+
+| Method & path | Access | Description |
 |---|---|---|
-| `POST /api/auth/register` | public | `{name, email, password}`; role is never taken from the request |
-| `POST /api/auth/login` | public | returns `{access_token, token_type, user}` |
-| `GET /api/auth/me` | user | current user |
-| `GET /api/events` | user | upcoming events, soonest first |
-| `GET /api/events/search` | user | `q, name, venue, category, date_from, date_to, min_price, max_price, include_past` |
-| `GET /api/events/{id}` | user | one event |
-| `POST /api/events` | admin | create |
-| `PUT /api/events/{id}` | admin | partial update |
-| `DELETE /api/events/{id}` | admin | delete (its bookings are removed too) |
-| `POST /api/events/{id}/add-seats` | admin | `{"seats": 50}` |
-| `POST /api/events/{id}/book` | user | `{"tickets": 2}` |
-| `GET /api/bookings/me` | user | my bookings, newest first, with a `can_cancel` flag |
-| `POST /api/bookings/{id}/cancel` | owner | cancel |
+| `POST /api/auth/register` | Public | Register a user |
+| `POST /api/auth/login` | Public | Authenticate and receive a token |
+| `GET /api/auth/me` | User | Get the current user |
+| `GET /api/events` | User | List upcoming events |
+| `GET /api/events/search` | User | Search and filter events |
+| `GET /api/events/{id}` | User | Get event details |
+| `POST /api/events` | Admin | Create an event |
+| `PUT /api/events/{id}` | Admin | Update an event |
+| `DELETE /api/events/{id}` | Admin | Delete an event |
+| `POST /api/events/{id}/add-seats` | Admin | Increase event capacity |
+| `POST /api/events/{id}/book` | User | Book tickets |
+| `GET /api/bookings/me` | User | List the current user's bookings |
+| `POST /api/bookings/{id}/cancel` | Owner | Cancel a booking |
 
-Admins are the emails listed in `ADMIN_EMAILS` (default `admin@example.com`); registering with one of them
-grants the role, and `python -m app.seed` creates that account.
+Admin accounts are configured through `ADMIN_EMAILS`. The seed script creates the configured demo administrator and sample events.
 
 ## Run locally
-Requirements: Python 3.11+, Node 18+.
+
+Requirements: Python 3.11+ and Node.js 18+.
 
 ### Backend
+
 ```bash
 cd backend
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env                                    # optional; sensible dev defaults exist
-python -m app.seed                                      # admin account + 13 demo events (idempotent)
+# Optional: copy .env.example to .env and adjust settings
+python -m app.seed
 uvicorn app.main:app --reload --port 8000
 ```
-Demo admin: `admin@example.com` / `Admin@12345` (override with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`).
+
+The development seed administrator defaults to `admin@example.com` / `Admin@12345`. Change these credentials for any shared or deployed environment.
 
 ### Frontend
+
 ```bash
 cd frontend
 npm install
-npm run dev                                             # http://localhost:5173 (proxies /api to :8000)
+npm run dev
 ```
 
-## Tests and TDD
+The Vite development server runs at `http://localhost:5173` and proxies API requests to the local backend.
+
+## Tests
+
+### Backend
+
+Run:
+
 ```bash
-cd backend  && python -m pytest        # 72 tests + coverage report
-cd frontend && npm test                # 15 tests
+cd backend
+python -m pytest
 ```
-Full output: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
-The backend was built with strict **Red → Green** cycles. Each feature has a `test(...) (RED)` commit whose
-tests fail, followed by a `feat(...) (GREEN)` commit that makes them pass. See `git log --oneline`:
+**Verified in this review:** 72 tests passed; pytest-cov reported 96% total statement coverage.
 
+Detailed report: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+
+### Frontend
+
+Run:
+
+```bash
+cd frontend
+npm test
 ```
-test(auth):     failing tests for register, login, JWT and /me        (RED)
-feat(auth):     implement registration, login, JWT auth               (GREEN)
-test(events):   failing tests for CRUD, unique code, seats, search    (RED)
-feat(events):   implement event CRUD, unique codes, add-seats, search (GREEN)
-test(bookings): failing tests for booking, my-bookings, cancellation  (RED)
-feat(bookings): implement booking and cancellation                    (GREEN)
-```
+
+The repository's existing test report records 15 passing Vitest tests. Frontend tests were not independently rerun as part of this repository review.
+
+## Test-driven development history
+
+The supplied Git bundle contains 11 commits, including the RED/GREEN pairs for authentication, events and bookings. The original commit messages document the test-first sequence. The bundle is preserved separately as `anmol-choudhary.bundle`; restore/push that history to the GitHub repository before treating the GitHub commit history as the final TDD record.
 
 ## Design decisions
-- **Layered backend:** routers (HTTP) → services (business rules) → models. Routers hold no logic, which keeps rules testable and each module single-purpose.
-- **UTC everywhere:** a `UTCDateTime` column type stores naive UTC and returns aware datetimes, avoiding SQLite timezone bugs.
-- **Same error for unknown email and wrong password** on login, and scrypt password hashing from the standard library.
-- **Price snapshot:** a booking stores the unit price at booking time, so later price edits never change past totals.
-- **Deleting an event cascades to its bookings.** The alternative (blocking deletion) would make events with bookings undeletable, since admins cannot cancel other people's bookings.
-- **Admin role is server-configured**, never self-selected at registration.
-- **Frontend:** the ticket-with-stub card is the one memorable visual element; everything else stays quiet (ink/paper palette, saffron accent, Bricolage Grotesque + DM Sans).
+
+- **Layered backend:** routers handle HTTP, services implement business rules, and models represent persisted data.
+- **UTC timestamps:** a custom SQLAlchemy type handles SQLite timezone limitations.
+- **Password security:** passwords are hashed with scrypt; login errors avoid revealing whether an email exists.
+- **Price snapshot:** historical booking totals do not change when an event price is edited.
+- **Admin authorization:** admin privileges are determined by server configuration, not by a client-supplied role.
+- **Concurrency:** seat claims use a guarded update to prevent overselling.
 
 ## Screenshots
-Add screenshots of the running app to `docs/screenshots/` and reference them here:
 
-<!-- ![Events dashboard](docs/screenshots/events.png) -->
-<!-- ![Booking dialog](docs/screenshots/book.png) -->
-<!-- ![My bookings](docs/screenshots/bookings.png) -->
-<!-- ![Admin](docs/screenshots/admin.png) -->
+Screenshots of the running application have **not yet been added** to this repository snapshot. Add genuine captures of the event listing, booking flow, booking history and admin interface under `docs/screenshots/` before final assessment submission.
 
-## Deploying
-- **API:** any Python host (Render, Railway, Fly). Start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`; set `SECRET_KEY`, `DATABASE_URL` (PostgreSQL recommended in production), `ADMIN_EMAILS` and `CORS_ORIGINS`.
-- **Web:** Vercel/Netlify with root `frontend`, build `npm run build`, output `dist`, env `VITE_API_URL=https://<your-api>/api`. Add an SPA fallback rewrite to `index.html`.
+## AI usage and supporting material
 
-## My AI Usage
+The original commit messages record Claude-assisted work and include Claude co-author trailers. The unedited chat export is **not present** in the uploaded project archive. It has therefore not been represented as included in this repository. If the assessment requires the conversation export, add the original, unedited export under `prompts/` before submission.
 
-**Tools used:** Claude (Anthropic) in the claude.ai chat interface, with its code execution sandbox for running the tests.
+## Further improvements
 
-**How I used it**
-- Generated the project skeleton, backend (models, services, routers), React frontend, seed script and docs from the kata brief.
-- Wrote each test suite first and ran it to confirm it failed (RED) before generating the implementation, then ran it again to confirm it passed (GREEN). Test runs happened in the sandbox, not just in the prose.
-- Every commit made with AI help carries a `Co-authored-by: Claude <noreply@anthropic.com>` trailer.
-- The complete, unedited chat history is in [`prompts/`](prompts/).
-
-**Reflection**
-- AI made the TDD loop fast: a test suite and its implementation took minutes, so tests stayed ahead of the code instead of being backfilled.
-- It was most valuable for edge-case enumeration (ticket counts like `1.5`, `"2"` and `true`, forged and expired tokens, double cancellation) and for race-safe seat handling.
-- A test run caught a mismatch between my intended status code (`400`) and the test's `422` for inverted ranges; I fixed the code by adding a `422` error type.
-- It cannot judge product fit: choices such as cascading deletes, the admin-by-email model and currency defaults are trade-offs I need to be able to defend and change.
-
-**Personal notes:** *(add your own reflection here before the interview.)*
+Potential next steps include adding integration tests against PostgreSQL, expanding frontend test coverage, deploying the API and frontend, and adding production-grade account and secret-management practices.
