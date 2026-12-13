@@ -26,7 +26,7 @@ export default function AdminPage() {
   const remove = async () => {
     try {
       await api.events.remove(modal.event.id);
-      toast(\`Deleted \${modal.event.name}.\`);
+      toast(`Deleted ${modal.event.name}.`);
       close();
       load();
     } catch (err) { setDeleteError(err.message); }
@@ -38,7 +38,7 @@ export default function AdminPage() {
         <div>
           <h1 className="text-4xl font-extrabold sm:text-5xl">Manage events</h1>
           <p className="mt-2 text-ink-700">
-            {events ? \`\${plural(events.length, "event")} · \${plural(sold, "ticket")} sold · \${plural(open, "seat")} open\` : "Loading…"}
+            {events ? `${plural(events.length, "event")} · ${plural(sold, "ticket")} sold · ${plural(open, "seat")} open` : "Loading…"}
           </p>
         </div>
         <button className="btn-stub" onClick={() => setModal({ type: "form" })}>New event</button>
@@ -75,11 +75,11 @@ export default function AdminPage() {
 
       {modal?.type === "form" && (
         <EventFormModal event={modal.event} onClose={close}
-          onSaved={(saved, editing) => { toast(editing ? \`Saved \${saved.name}.\` : \`Created \${saved.name}.\`); close(); load(); }} />
+          onSaved={(saved, editing) => { toast(editing ? `Saved ${saved.name}.` : `Created ${saved.name}.`); close(); load(); }} />
       )}
       {modal?.type === "seats" && (
         <AddSeatsModal event={modal.event} onClose={close}
-          onSaved={(saved, n) => { toast(\`Added \${plural(n, "seat")} to \${saved.name}.\`); close(); load(); }} />
+          onSaved={(saved, n) => { toast(`Added ${plural(n, "seat")} to ${saved.name}.`); close(); load(); }} />
       )}
       {modal?.type === "delete" && (
         <Modal title="Delete this event?" onClose={close}>
