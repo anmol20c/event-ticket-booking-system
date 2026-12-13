@@ -16,16 +16,19 @@ class Base(DeclarativeBase):
 
 def make_engine(url: str) -> Engine:
     """Create an engine; SQLite gets foreign-key enforcement switched on."""
-    # Render may provide postgres://; SQLAlchemy uses the postgresql+psycopg dialect.\n    if url.startswith("postgres://"):\n        url = url.replace("postgres://", "postgresql+psycopg://", 1)\n    elif url.startswith("postgresql://"):\n        url = url.replace("postgresql://", "postgresql+psycopg://", 1)\n    is_sqlite = url.startswith("sqlite")
+    # Normalize Render's PostgreSQL URL to the psycopg 3 SQLAlchemy dialect.
+    if url.startswith("postgres://"):
+        url = url.replace("postgres://", "postgresql+psycopg://", 1)
+    elif url.startswith("postgresql://"):
+        url = url.replace("postgresql://", "postgresql+psycopg://", 1)
+
+    is_sqlite = url.startswith("sqlite")
     engine = create_engine(url, connect_args={"check_same_thread": False} if is_sqlite else {})
     if is_sqlite:
-
         @event.listens_for(engine, "connect")
         def _enable_fk(dbapi_connection, _record):  # pragma: no cover - trivial
             dbapi_connection.execute("PRAGMA foreign_keys=ON")
-
     return engine
-
 
 engine = make_engine(get_settings().database_url)
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
