@@ -49,7 +49,7 @@ export default function BookModal({ event, onClose, onBooked }) {
 
       <ErrorNote>{error}</ErrorNote>
       <button className="btn-stub mt-3 w-full py-3 text-base" onClick={submit} disabled={busy}>
-        {busy ? "Booking…" : \`Confirm \${plural(tickets, "ticket")}\`}
+        {busy ? "Booking…" : `Confirm ${plural(tickets, "ticket")}`}
       </button>
     </Modal>
   );
