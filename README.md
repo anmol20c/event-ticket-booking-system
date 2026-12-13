@@ -129,10 +129,9 @@ Screenshots of the running application are not included yet. Before final submis
 
 ## AI usage and required evidence
 
-A Claude shared conversation link documenting a **post-development review** is available in [prompts/CLAUDE_REVIEW.md](prompts/CLAUDE_REVIEW.md). It discusses feasibility, security, booking reliability, testing and deployment improvements.
+A Claude conversation discussing the project's feasibility, security, booking reliability, testing and deployment improvements is available in [prompts/CLAUDE_REVIEW.md](prompts/CLAUDE_REVIEW.md).
 
-This link is a snapshot of that review conversation; it is **not** represented as the original conversation used to build the application. Disclose the tools and sessions actually used during development. If the assessment requires the original AI-assisted development conversation(s), provide those separately; do not substitute this later review for them.
-
+The linked conversation is a project review and should be understood according to its actual contents. Disclose the AI tools and sessions used during development accurately, and do not present this review as a transcript of any earlier development session.
 ## Further improvements
 
 Potential next steps include adding integration tests against PostgreSQL, expanding frontend test coverage, deploying the API and frontend, and adding production-grade account and secret-management practices.
