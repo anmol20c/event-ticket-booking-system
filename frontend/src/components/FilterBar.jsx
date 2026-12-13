@@ -17,7 +17,7 @@ export default function FilterBar({ filters, onChange }) {
           <input type="search" aria-label="Search events" className="field !py-3 !pl-11" placeholder="Search by event, venue or code"
             value={filters.q} onChange={set("q")} />
         </div>
-        <button className={\`btn-ghost \${advancedActive ? "!ring-2 !ring-ink" : ""}\`} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <button className={`btn-ghost ${advancedActive ? "!ring-2 !ring-ink" : ""}`} aria-expanded={open} onClick={() => setOpen(!open)}>
           Price &amp; date{advancedActive && <span className="h-2 w-2 rounded-full bg-stub-600" aria-label="filters applied" />}
         </button>
       </div>
@@ -27,7 +27,7 @@ export default function FilterBar({ filters, onChange }) {
           const active = filters.category === c;
           return (
             <button key={c || "all"} aria-pressed={active} onClick={() => onChange({ ...filters, category: c })}
-              className={\`shrink-0 rounded-full px-4 py-1.5 text-sm font-bold capitalize transition \${active ? "bg-ink text-white" : "bg-white text-ink-700 ring-1 ring-inset ring-ink/15 hover:bg-paper-200"}\`}>
+              className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-bold capitalize transition ${active ? "bg-ink text-white" : "bg-white text-ink-700 ring-1 ring-inset ring-ink/15 hover:bg-paper-200"}`}>
               {c || "All"}
             </button>
           );
