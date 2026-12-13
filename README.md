@@ -1,6 +1,6 @@
 # Stubby: Event Ticket Booking System
 
-A full-stack event ticketing application built for the Incubyte TDD kata. Users can browse and filter events, book tickets, view and cancel their bookings, while administrators can manage events and seat availability.
+A full-stack event ticketing application built for the Incubyte Event Ticket Booking kata. Users can browse and filter events, book tickets, view and cancel their bookings, while administrators can manage events and seat availability.
 
 ## Technology stack
 
@@ -93,7 +93,7 @@ cd backend
 python -m pytest
 ```
 
-**Verified in this review:** 72 tests passed; pytest-cov reported 96% total statement coverage.
+**Verified during this review:** 72 tests passed; pytest-cov reported 96% total statement coverage.
 
 Detailed report: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
@@ -106,11 +106,13 @@ cd frontend
 npm test
 ```
 
-The repository's existing test report records 15 passing Vitest tests. Frontend tests were not independently rerun as part of this repository review.
+The supplied test report records 15 passing Vitest tests. The frontend suite was not independently rerun in this review environment.
 
 ## Test-driven development history
 
-The supplied Git bundle contains 11 commits, including the RED/GREEN pairs for authentication, events and bookings. The original commit messages document the test-first sequence. The bundle is preserved separately as `anmol-choudhary.bundle`; restore/push that history to the GitHub repository before treating the GitHub commit history as the final TDD record.
+The supplied Git bundle contains the original 11-commit development history, including RED/GREEN pairs for authentication, events and bookings. The bundle's commit metadata identifies Anmol Choudhary as author and does **not** contain Claude co-author trailers.
+
+**Submission note:** the GitHub branch must be updated with the original TDD history before the repository is submitted if the assessment requires the individual RED/GREEN commits to be visible on GitHub. Review the GitHub-versus-bundle diff and preserve any GitHub-only files before pushing; do not blindly force-push.
 
 ## Design decisions
 
@@ -123,11 +125,13 @@ The supplied Git bundle contains 11 commits, including the RED/GREEN pairs for a
 
 ## Screenshots
 
-Screenshots of the running application have **not yet been added** to this repository snapshot. Add genuine captures of the event listing, booking flow, booking history and admin interface under `docs/screenshots/` before final assessment submission.
+Screenshots of the running application are not included yet. Before final submission, add genuine captures of the event listing, booking flow, booking history and admin interface under `docs/screenshots/`, then embed them here.
 
-## AI usage and supporting material
+## AI usage and required evidence
 
-The original commit messages record Claude-assisted work and include Claude co-author trailers. The unedited chat export is **not present** in the uploaded project archive. It has therefore not been represented as included in this repository. If the assessment requires the conversation export, add the original, unedited export under `prompts/` before submission.
+The AI-use disclosure and evidence must describe the tools and sessions actually used by the author. Do not claim that every commit has an AI co-author trailer: the supplied bundle's commits do not contain those trailers.
+
+The unedited AI conversation export is not included in the supplied project archive. The file currently in `prompts/` is only an instruction placeholder, not an export. Replace it with the required original, unedited export(s) for every AI session used in this assessment, and update this section with the exact tools used. Do not substitute a summary or a model-written reflection for the original evidence.
 
 ## Further improvements
 
