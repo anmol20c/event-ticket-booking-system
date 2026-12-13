@@ -42,21 +42,21 @@ export function availability(event, now = Date.now()) {
   const low = event.seats_available <= Math.max(5, Math.floor(event.capacity * 0.1));
   return {
     key: low ? "low" : "open",
-    label: low ? \`Only \${event.seats_available} left\` : \`\${event.seats_available} seats left\`,
+    label: low ? `Only ${event.seats_available} left` : `${event.seats_available} seats left`,
     canBook: true,
   };
 }
 
-export const plural = (n, word) => \`\${n} \${word}\${n === 1 ? "" : "s"}\`;
+export const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** ISO string -> value for <input type="datetime-local"> in the viewer's timezone. */
 export function toLocalInput(iso) {
   const d = new Date(iso);
   const pad = (n) => String(n).padStart(2, "0");
-  return \`\${d.getFullYear()}-\${pad(d.getMonth() + 1)}-\${pad(d.getDate())}T\${pad(d.getHours())}:\${pad(d.getMinutes())}\`;
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
 export const fromLocalInput = (value) => new Date(value).toISOString();
 
-export const startOfDayISO = (yyyyMmDd) => new Date(\`\${yyyyMmDd}T00:00:00\`).toISOString();
-export const endOfDayISO = (yyyyMmDd) => new Date(\`\${yyyyMmDd}T23:59:59\`).toISOString();
+export const startOfDayISO = (yyyyMmDd) => new Date(`${yyyyMmDd}T00:00:00`).toISOString();
+export const endOfDayISO = (yyyyMmDd) => new Date(`${yyyyMmDd}T23:59:59`).toISOString();
